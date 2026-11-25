@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.heardraft/mcp",
+  "title": "HearDraft MCP",
+  "description": "Transcribe audio and video files via HearDraft API v1 (annual plans) and search, validate, or convert exported HearDraft JSON, SRT, VTT, Markdown, and TXT transcripts offline.",
+  "version": "0.1.0",
+  "websiteUrl": "https://heardraft.com/?utm_source=mcp_registry&utm_medium=directory&utm_campaign=mcp&utm_content=mcp_readme",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@heardraft/mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "HEARDRAFT_API_KEY",
+          "description": "HearDraft workspace API key from an active annual Starter or Team plan (https://heardraft.com/app/developers/api). Optional when using offline transcript and subtitle tools.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "HEARDRAFT_BASE_URL",
+          "description": "Optional HearDraft API base URL override (defaults to https://heardraft.com).",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

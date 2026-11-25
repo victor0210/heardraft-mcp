@@ -1,0 +1,32 @@
+{
+  "name": "@heardraft/mcp",
+  "version": "0.1.0",
+  "description": "Model Context Protocol server and Agent Skills for HearDraft transcription and local transcript/subtitle workflows.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "heardraft-mcp": "./dist/cli.js"
+  },
+  "main": "./dist/server.js",
+  "types": "./dist/server.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/server.d.ts",
+      "import": "./dist/server.js"
+    }
+  },
+  "files": [
+    "dist",
+    "skills",
+    "server.json",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "tsx --test test/*.test.ts"
+  }
+}
