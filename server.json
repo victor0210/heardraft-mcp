@@ -4,6 +4,10 @@
   "title": "HearDraft MCP",
   "description": "Transcribe audio and video files via HearDraft API v1 (annual plans) and search, validate, or convert exported HearDraft JSON, SRT, VTT, Markdown, and TXT transcripts offline.",
   "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/victor0210/heardraft-mcp",
+    "source": "github"
+  },
   "websiteUrl": "https://heardraft.com/?utm_source=mcp_registry&utm_medium=directory&utm_campaign=mcp&utm_content=mcp_readme",
   "packages": [
     {

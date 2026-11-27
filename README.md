@@ -1,6 +1,8 @@
 # `@heardraft/mcp` & HearDraft Agent Skills
 
-Standalone Model Context Protocol (`stdio`) server and reusable `SKILL.md` playbooks for turning audio/video recordings and HearDraft exports into source-grounded deliverables inside **Claude Code**, **Cursor**, **Codex**, **Claude Desktop**, and **Antigravity**.
+Standalone Model Context Protocol (`stdio`) server and reusable `SKILL.md` playbooks for turning audio/video recordings and HearDraft exports into source-grounded deliverables inside **Claude Code**, **Cursor**, **Codex**, and **Claude Desktop**.
+
+Documentation: [https://heardraft.com/developers/mcp/](https://heardraft.com/developers/mcp/) · Standalone repository: [https://github.com/victor0210/heardraft-mcp](https://github.com/victor0210/heardraft-mcp)
 
 ## Capability Modes (Important)
 
@@ -29,7 +31,7 @@ Requires **Node.js >= 24.0.0**.
 npm run build --workspace=@heardraft/mcp
 ```
 
-### Claude Code / Cursor / Antigravity / Claude Desktop (`mcpServers`)
+### Claude Code, Cursor & Claude Desktop (`mcpServers`)
 
 ```json
 {
