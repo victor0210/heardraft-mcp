@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.heardraft/mcp",
   "title": "HearDraft MCP",
-  "description": "Transcribe audio and video files via HearDraft API v1 (annual plans) and search, validate, or convert exported HearDraft JSON, SRT, VTT, Markdown, and TXT transcripts offline.",
+  "description": "Transcribe audio via HearDraft API v1 and search, QA, or convert local SRT/VTT/JSON transcripts.",
   "version": "0.1.0",
   "repository": {
     "url": "https://github.com/victor0210/heardraft-mcp",

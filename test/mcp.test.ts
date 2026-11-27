@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -212,4 +212,27 @@ test('HearDraftApiClient surfaces annual-plan 403 clearly and polls tasks until 
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('package.json and server.json match npm and MCP Registry schema constraints', () => {
+  const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as {
+    name?: string;
+    version?: string;
+    mcpName?: string;
+    publishConfig?: { access?: string; registry?: string };
+  };
+  const server = JSON.parse(readFileSync(new URL('../server.json', import.meta.url), 'utf8')) as {
+    name?: string;
+    version?: string;
+    description?: string;
+  };
+
+  assert.equal(pkg.name, '@heardraft/mcp');
+  assert.equal(pkg.mcpName, server.name);
+  assert.equal(pkg.mcpName, 'com.heardraft/mcp');
+  assert.equal(pkg.publishConfig?.access, 'public');
+  assert.equal(pkg.publishConfig?.registry, 'https://registry.npmjs.org/');
+  assert.equal(typeof server.description, 'string');
+  assert.ok(server.description!.length >= 1 && server.description!.length <= 100);
+  assert.equal(server.version, pkg.version);
 });
